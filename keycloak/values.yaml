@@ -1,0 +1,32 @@
+replicaCount: 1
+
+image:
+  repository: quay.io/keycloak/keycloak
+  pullPolicy: IfNotPresent
+  tag: ""
+
+keycloak:
+  command:
+    - start-dev
+
+  admin:
+    username: admin
+    password: admin
+
+serviceAccount:
+  create: true
+
+service:
+  type: ClusterIP
+  port: 8080
+
+readinessProbe:
+  enabled: true
+  path: /realms/master
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+ingress:
+  enabled: false

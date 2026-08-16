@@ -1,0 +1,36 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+        exclude: ^keycloak/templates/
+
+  - repo: https://github.com/adrienverge/yamllint.git
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+        args:
+          - --strict
+          - -d
+          - relaxed
+        exclude: ^keycloak/
+
+  # Helm validation
+  - repo: local
+    hooks:
+      - id: helm-lint
+        name: Helm lint
+        entry: helm lint keycloak
+        language: system
+        pass_filenames: false
+
+      - id: helm-template
+        name: Helm template
+        entry: helm template keycloak keycloak
+        language: system
+        pass_filenames: false
