@@ -24,7 +24,7 @@ This chart is not intended to:
 
 ## Status
 
-This project is currently under development.
+This project is currently under development. See [TODO.md](TODO.md) for the implementation plan.
 
 ## Development
 
