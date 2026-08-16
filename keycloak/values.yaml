@@ -15,6 +15,9 @@ keycloak:
 
 serviceAccount:
   create: true
+  automount: true
+  annotations: {}
+  name: ""
 
 service:
   type: ClusterIP

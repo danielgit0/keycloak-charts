@@ -21,9 +21,11 @@ spec:
       serviceAccountName: {{ include "keycloak.serviceAccountName" . }}
 
       containers:
-        - name: keycloak
+        - name: {{ include "keycloak.fullname" . }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
-          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- with .Values.image.pullPolicy }}
+          imagePullPolicy: {{ . }}
+          {{- end }}
 
           args:
             {{- toYaml .Values.keycloak.command | nindent 12 }}
