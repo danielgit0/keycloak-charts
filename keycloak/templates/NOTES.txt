@@ -20,3 +20,9 @@
   echo "Visit http://127.0.0.1:8080 to use your application"
   kubectl --namespace {{ .Release.Namespace }} port-forward $POD_NAME 8080:$CONTAINER_PORT
 {{- end }}
+2. To retrieve the Keycloak admin credentials use:
+
+  kubectl -n {{ .Release.Namespace }} get secret {{ include "keycloak.adminSecretName" . }} \
+    -o jsonpath="{.data.KC_BOOTSTRAP_ADMIN_USERNAME}" | base64 --decode
+  kubectl -n {{ .Release.Namespace }} get secret {{ include "keycloak.adminSecretName" . }} \
+    -o jsonpath="{.data.KC_BOOTSTRAP_ADMIN_PASSWORD}" | base64 --decode

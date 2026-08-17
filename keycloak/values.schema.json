@@ -1,18 +1,14 @@
 {
   "$schema": "http://json-schema.org/schema#",
+  "additionalProperties": true,
   "properties": {
-    "replicaCount": {
-      "type": "integer",
-      "default": 1
-    },
     "image": {
-      "type": "object",
+      "additionalProperties": false,
+      "description": "Container image configuration for the application",
       "properties": {
-        "repository": {
-          "type": "string",
-          "default": "quay.io/keycloak/keycloak"
-        },
         "pullPolicy": {
+          "default": "Always",
+          "description": "Image pull policy - determines when the container image should be pulled",
           "enum": [
             "",
             "IfNotPresent",
@@ -22,60 +18,121 @@
           "type": [
             "string",
             "null"
-          ],
-          "default": "Always"
+          ]
+        },
+        "repository": {
+          "default": "quay.io/keycloak/keycloak",
+          "description": "Container image repository URL",
+          "type": "string"
         },
         "tag": {
-          "type": "string",
-          "default": ""
-        },
-        "additionalProperties": false
+          "default": "",
+          "description": "Container image tag (version)",
+          "type": "string"
+        }
       },
       "required": [
         "repository"
-      ]
+      ],
+      "type": "object"
+    },
+    "ingress": {
+      "description": "Kubernetes ingress configuration for external access",
+      "properties": {
+        "enabled": {
+          "description": "Enable or disable ingress",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
     },
     "keycloak": {
-      "type": "object",
+      "additionalProperties": true,
+      "description": "Keycloak-specific application configuration",
       "properties": {
+        "admin": {
+          "default": {},
+          "description": "Provide initial admin user credentials or your own secret.",
+          "properties": {
+            "createSecret": {
+              "default": false,
+              "description": "Create a secret with randomly generated values for the username and the password.",
+              "type": "boolean"
+            },
+            "existingSecret": {
+              "default": "",
+              "description": "The name of your existing secret. Use the Keycloak available environment variable names to define your secret keys: KC_BOOTSTRAP_ADMIN_USERNAME and KC_BOOTSTRAP_ADMIN_PASSWORD.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
         "command": {
-          "type": "array",
+          "default": [],
+          "description": "Override the default container command (entrypoint)",
           "items": {
             "type": "string"
           },
-          "default": []
+          "type": "array"
         },
         "serviceAccountName": {
+          "description": "Custom service account name for Keycloak pods (overrides the default generated name)",
           "type": "string"
         }
       },
-      "additionalProperties": true
+      "type": "object"
     },
-    "serviceAccount": {
-      "type": "object",
+    "readinessProbe": {
+      "additionalProperties": false,
+      "description": "Kubernetes readiness probe configuration to check if the application is ready to serve traffic",
       "properties": {
-        "create": {
+        "enabled": {
+          "description": "Enable or disable the readiness probe",
           "type": "boolean"
         },
-        "automount": {
-          "type": "boolean"
+        "failureThreshold": {
+          "description": "Number of consecutive failures allowed before marking the pod as not ready",
+          "minimum": 1,
+          "type": "integer"
         },
-        "annotations": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string"
-          }
+        "initialDelaySeconds": {
+          "description": "Initial delay in seconds before performing the first readiness check",
+          "minimum": 0,
+          "type": "integer"
         },
-        "name": {
+        "path": {
+          "description": "HTTP endpoint path to check for readiness",
+          "minLength": 1,
           "type": "string"
+        },
+        "periodSeconds": {
+          "description": "Frequency in seconds to perform the readiness check",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "timeoutSeconds": {
+          "description": "Timeout in seconds for each readiness probe request",
+          "minimum": 1,
+          "type": "integer"
         }
       },
-      "additionalProperties": false
+      "type": "object"
+    },
+    "replicaCount": {
+      "default": 1,
+      "description": "Number of replicas (pods) to run for the application",
+      "type": "integer"
     },
     "service": {
-      "type": "object",
+      "description": "Kubernetes service configuration for exposing the application",
       "properties": {
+        "port": {
+          "description": "Port number that the service will expose",
+          "type": "integer"
+        },
         "type": {
+          "default": "ClusterIP",
+          "description": "Service type - determines how the service is exposed (ClusterIP, NodePort, LoadBalancer, ExternalName)",
           "enum": [
             "ClusterIP",
             "NodePort",
@@ -84,43 +141,71 @@
           ],
           "type": [
             "string"
-          ],
-          "default": "ClusterIP"
-        },
-        "port": {
-          "type": "integer"
-        }
-      }
-    },
-    "readinessProbe": {
-      "type": "object",
-      "properties": {
-        "enabled": {
-          "type": "boolean"
-        },
-        "path": {
-          "type": "string",
-          "minLength": 1
-        },
-        "initialDelaySeconds": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "periodSeconds": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "timeoutSeconds": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "failureThreshold": {
-          "type": "integer",
-          "minimum": 1
+          ]
         }
       },
-      "additionalProperties": false
+      "type": "object"
+    },
+    "serviceAccount": {
+      "additionalProperties": false,
+      "description": "Kubernetes service account configuration for the application",
+      "properties": {
+        "annotations": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Annotations to add to the service account",
+          "type": "object"
+        },
+        "automount": {
+          "description": "Whether to automatically mount service account credentials into pods",
+          "type": "boolean"
+        },
+        "create": {
+          "description": "Whether to create a dedicated service account for the application",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Name of the service account to use (if not created, this must exist)",
+          "type": "string"
+        }
+      },
+      "type": "object"
     }
   },
-  "additionalProperties": true
+  "type": "object",
+  "if": {
+    "properties": {
+      "keycloak": {
+        "properties": {
+          "admin": {
+            "properties": {
+              "createSecret": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "keycloak": {
+        "properties": {
+          "admin": {
+            "required": [
+              "existingSecret"
+            ],
+            "properties": {
+              "existingSecret": {
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }

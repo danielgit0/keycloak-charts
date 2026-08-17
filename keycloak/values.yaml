@@ -1,35 +1,34 @@
-replicaCount: 1
-
 image:
-  repository: quay.io/keycloak/keycloak
   pullPolicy: IfNotPresent
+  repository: quay.io/keycloak/keycloak
   tag: ""
-
-keycloak:
-  command:
-    - start-dev
-
-  admin:
-    username: admin
-    password: admin
-
-serviceAccount:
-  create: true
-  automount: true
-  annotations: {}
-  name: ""
-
-service:
-  type: ClusterIP
-  port: 8080
-
-readinessProbe:
-  enabled: true
-  path: /realms/master
-  initialDelaySeconds: 10
-  periodSeconds: 10
-  timeoutSeconds: 5
-  failureThreshold: 3
 
 ingress:
   enabled: false
+
+keycloak:
+  admin:
+    createSecret: true
+#     existingSecret: ""
+  command:
+    - start-dev
+
+readinessProbe:
+  enabled: true
+  failureThreshold: 3
+  initialDelaySeconds: 10
+  path: /realms/master
+  periodSeconds: 10
+  timeoutSeconds: 5
+
+replicaCount: 1
+
+service:
+  port: 8080
+  type: ClusterIP
+
+serviceAccount:
+  annotations: {}
+  automount: true
+  create: true
+  name: ""

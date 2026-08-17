@@ -30,12 +30,9 @@ spec:
           args:
             {{- toYaml .Values.keycloak.command | nindent 12 }}
 
-          env:
-            - name: KC_BOOTSTRAP_ADMIN_USERNAME
-              value: {{ .Values.keycloak.admin.username | quote }}
-
-            - name: KC_BOOTSTRAP_ADMIN_PASSWORD
-              value: {{ .Values.keycloak.admin.password | quote }}
+          envFrom:
+            - secretRef:
+                name: {{ include "keycloak.adminSecretName" . }}
 
           ports:
             - name: http

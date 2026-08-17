@@ -14,10 +14,15 @@ Incremental implementation plan for the reusable Keycloak Helm chart.
 
 ## 2. Continue implementation
 
-* [ ] Refactor admin user credentials to use a secret.
-  * [ ] Check how to generate it randomly.
+* [x] Refactor admin user credentials to use a secret.
+  * [x] Check how to generate it randomly.
 * [ ] Refine the `keycloak/values.schema.json` definition: description, default values, required values, disable additional properties,helm in etc.
 * [ ] Investigate `values.yaml` generation from `values.schema.json`.
+* [ ] Rethink the secret creation validation.
+* [ ] Rethink the service account settings: `serviceAccount` and `keycloak.serviceAccountName`.
+* [ ] Provide option to configure env vars using `envFrom` to allow the users to provide `configMaps` and `secrets`.
+  * Could be useful to allow the users to provide existing not yet supported environment variables from keycloak. Additionally, allow custom ones.
+* [ ] Implement `ingress`.
 
 ## 3. Investigate how to publish the chart
 
@@ -25,3 +30,7 @@ Incremental implementation plan for the reusable Keycloak Helm chart.
   * [ ] `semantic-release`.
 * [ ] Publish.
 * [ ] Registry.
+
+## 4. Tests
+
+* [ ] Investigate: how to add tests?
