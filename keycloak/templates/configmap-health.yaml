@@ -1,0 +1,13 @@
+{{/*
+Return the health ConfigMap name.
+*/}}
+{{- define "keycloak.healthConfigMapName" -}}
+{{- printf "%s-health" (include "keycloak.fullname" .) }}
+{{- end }}
+
+apiVersion: v1
+data:
+  KC_HEALTH_ENABLED: "true"
+kind: ConfigMap
+metadata:
+  name: {{ include  "keycloak.healthConfigMapName" . }}

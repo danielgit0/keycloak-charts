@@ -13,13 +13,15 @@ keycloak:
   command:
     - start-dev
 
-readinessProbe:
-  enabled: true
-  failureThreshold: 3
-  initialDelaySeconds: 10
-  path: /realms/master
-  periodSeconds: 10
-  timeoutSeconds: 5
+probes:
+  liveness:
+    enabled: true
+
+  readiness:
+    enabled: true
+
+  startup:
+    enabled: true
 
 replicaCount: 1
 

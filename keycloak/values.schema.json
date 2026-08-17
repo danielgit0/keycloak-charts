@@ -82,41 +82,172 @@
       },
       "type": "object"
     },
-    "readinessProbe": {
+    "probes": {
+      "type": "object",
+      "description": "Kubernetes health probe configuration.",
       "additionalProperties": false,
-      "description": "Kubernetes readiness probe configuration to check if the application is ready to serve traffic",
       "properties": {
-        "enabled": {
-          "description": "Enable or disable the readiness probe",
-          "type": "boolean"
+        "startup": {
+          "type": "object",
+          "description": "Startup probe configuration.",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "default": "/health/started"
+            },
+            "port": {
+              "type": [
+                "string",
+                "integer"
+              ],
+              "default": "management"
+            },
+            "scheme": {
+              "type": "string",
+              "enum": [
+                "HTTP",
+                "HTTPS"
+              ],
+              "default": "HTTP"
+            },
+            "initialDelaySeconds": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 5
+            },
+            "periodSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 2
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "failureThreshold": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 30
+            },
+            "successThreshold": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          }
         },
-        "failureThreshold": {
-          "description": "Number of consecutive failures allowed before marking the pod as not ready",
-          "minimum": 1,
-          "type": "integer"
+
+        "readiness": {
+          "type": "object",
+          "description": "Readiness probe configuration.",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "default": "/health/ready"
+            },
+            "port": {
+              "type": [
+                "string",
+                "integer"
+              ],
+              "default": "management"
+            },
+            "scheme": {
+              "type": "string",
+              "enum": [
+                "HTTP",
+                "HTTPS"
+              ],
+              "default": "HTTP"
+            },
+            "periodSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 10
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "failureThreshold": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 3
+            },
+            "successThreshold": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          }
         },
-        "initialDelaySeconds": {
-          "description": "Initial delay in seconds before performing the first readiness check",
-          "minimum": 0,
-          "type": "integer"
-        },
-        "path": {
-          "description": "HTTP endpoint path to check for readiness",
-          "minLength": 1,
-          "type": "string"
-        },
-        "periodSeconds": {
-          "description": "Frequency in seconds to perform the readiness check",
-          "minimum": 1,
-          "type": "integer"
-        },
-        "timeoutSeconds": {
-          "description": "Timeout in seconds for each readiness probe request",
-          "minimum": 1,
-          "type": "integer"
+
+        "liveness": {
+          "type": "object",
+          "description": "Liveness probe configuration.",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "default": "/health/live"
+            },
+            "port": {
+              "type": [
+                "string",
+                "integer"
+              ],
+              "default": "management"
+            },
+            "scheme": {
+              "type": "string",
+              "enum": [
+                "HTTP",
+                "HTTPS"
+              ],
+              "default": "HTTP"
+            },
+            "periodSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 10
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "failureThreshold": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 3
+            },
+            "successThreshold": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          }
         }
-      },
-      "type": "object"
+      }
     },
     "replicaCount": {
       "default": 1,
