@@ -16,7 +16,7 @@ Incremental implementation plan for the reusable Keycloak Helm chart.
 
 * [x] Refactor admin user credentials to use a secret.
   * [x] Check how to generate it randomly.
-* [ ] Refine the `keycloak/values.schema.json` definition: description, default values, required values, disable additional properties,helm in etc.
+* [x] Refine the `keycloak/values.schema.json` definition: description, default values, required values, disable additional properties,helm in etc.
 * [ ] Investigate `values.yaml` generation from `values.schema.json`.
 * [ ] Rethink the secret creation validation.
 * [ ] Rethink the service account settings: `serviceAccount` and `keycloak.serviceAccountName`.
