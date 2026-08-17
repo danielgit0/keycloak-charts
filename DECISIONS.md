@@ -16,4 +16,7 @@ There is no option to set clear text credentials in the `values.yaml` file.
 > Pending investigation to see if it really makes sense.
 
 Initially, I want to always use Keycloak's environment variables to configure it when defining properties in `secrets` or `configMaps`.
-At the moment it seems to make more sense for simplicity, but it might make the implementation susceptible to changes from the Keycloak team.
+
+## 003 _helpers.tpl
+
+To prevent a huge `_helpers.tpl` file, logic that is specific to resources will be included within the same resource template.
