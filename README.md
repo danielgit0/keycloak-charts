@@ -1,4 +1,4 @@
-# Keycloak Operator Helm Chart
+# Keycloak Helm Chart
 
 A reusable Helm chart for installing and configuring Keycloak.
 
