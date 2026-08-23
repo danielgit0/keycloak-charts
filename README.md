@@ -8,7 +8,8 @@ The chart is intended to be reusable across different Kubernetes environments an
 
 ## Pre-requisites
 
-* The Keycloak Operator is installed in the cluster.
+* A kubernetes cluster.
+* helm.
 
 ## Goals
 
