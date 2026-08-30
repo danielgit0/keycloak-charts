@@ -22,4 +22,6 @@ Health will be enabled by default to be able to implement the probes using port 
 
 ## 003 _helpers.tpl
 
+> Pending investigation to see if it really makes sense or if it is a good practice.
+
 To prevent a huge `_helpers.tpl` file, logic that is specific to resources will be included within the same resource template.
