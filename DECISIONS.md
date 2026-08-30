@@ -13,10 +13,8 @@ There is no option to set clear text credentials in the `values.yaml` file.
 
 ### Environment Variables
 
-> Pending investigation to see if it really makes sense.
-
 Initially, I want to always use Keycloak's environment variables to configure it when defining properties in `secrets` or `configMaps`.
-At the moment it seems to make more sense for simplicity, but it might make the implementation susceptible to changes from the Keycloak team. Additionally, I want to avoid having the complete list of Keycloak environment variables in the `StatefulSet` manifest as it won't be readable. On the other hand, it will end up with many `secrets` and `configMaps` files in the templates directory.
+At the moment it seems to make more sense for simplicity, but it might make the implementation susceptible to changes from the Keycloak team. Additionally, I want to avoid having the complete list of Keycloak environment variables in the `StatefulSet` manifest as it won't be readable. After doing some research and comparing to other charts, it can be done, but in a single `ConfigMap` with a checksum to make sure that the `StafefulSet` will be updated when there are changes in the env variables.
 
 ### Health
 
