@@ -13,7 +13,7 @@ The chart is intended to be reusable across different Kubernetes environments an
 
 ## Goals
 
-* Provide configurable operator settings through `values.yaml`.
+* Provide configurable Keycloak CR settings through `values.yaml` to be able to easily configure kecyloak between environments.
 
 ## Non-Goals
 
@@ -22,6 +22,17 @@ This chart is not intended to:
 * provision PostgreSQL or another database
 * define application-specific Keycloak realms
 * define application-specific clients
+
+## Pre-requisites
+
+* k8s cluster
+* kubectl
+* helm
+* The Keycloak Operator is installed in the cluster.
+```shell
+kubectl create namespace keycloak
+kubectl apply -k 'github.com/keycloak/keycloak-k8s-resources/kubernetes?ref=26.7.3'
+```
 
 ## Status
 
@@ -39,6 +50,6 @@ helm install --debug --dry-run keycloak ./keycloak
 Install keycloak
 ```shell
 helm install keycloak ./keycloak \
-  --namespace keycloak \
+  --namespace kc \
   --create-namespace
 ```
