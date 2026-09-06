@@ -1,0 +1,63 @@
+apiVersion: k8s.keycloak.org/v2beta1
+kind: Keycloak
+metadata:
+  name: {{ include "keycloak.fullname" . }}
+spec:
+  image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+  startOptimized: {{ .Values.startOptimized }}
+  instances: {{ .Values.instances }}
+  {{- if .Values.imagePullSecrets }}
+  imagePullSecrets:
+    {{- toYaml .Values.imagePullSecrets | nindent 4 }}
+  {{- end }}
+  {{- if .Values.db }}
+  db:
+    vendor: postgres
+    usernameSecret:
+      name: usernameSecret
+      key: usernameSecretKey
+    passwordSecret:
+      name: passwordSecret
+      key: passwordSecretKey
+    host: host
+    database: database
+    port: 123
+    schema: schema
+    poolInitialSize: 1
+    poolMinSize: 2
+    poolMaxSize: 30
+  {{- end }}
+  ingress:
+    enabled: {{ .Values.ingress.enabled }}
+    className: {{ .Values.ingress.className }}
+  http:
+    httpEnabled: {{ .Values.http.httpEnabled }}
+    httpPort: {{ .Values.http.httpPort }}
+    httpsPort: {{ .Values.http.httpsPort }}
+    {{- if .Values.http.tlsSecret }}
+    tlsSecret: {{ .Values.http.tlsSecret }}
+    {{- end }}
+  {{- if .Values.hostname }}
+  hostname:
+    {{- if .Values.hostname.hostname }}
+    hostname: {{ .Values.hostname.hostname }}
+    {{- end}}
+    {{- if .Values.hostname.admin }}
+    admin: {{ .Values.hostname.admin }}
+    {{- end }}
+    strict: {{ .Values.hostname.strict }}
+    backchannelDynamic: {{ .Values.hostname.backchannelDynamic }}
+  {{- end }}
+  proxy:
+    headers: {{ .Values.proxy.headers }}
+  update:
+    strategy: {{ .Values.update.strategy }}
+  {{- if .Values.additionalOptions }}
+  additionalOptions:
+    {{- toYaml .Values.additionalOptions | nindent 4 }}
+  {{- end }}
+  unsupported:
+    podTemplate:
+      metadata:
+        annotations:
+          checksum/config: {{ include "keycloak.configMapChecksum" . }}

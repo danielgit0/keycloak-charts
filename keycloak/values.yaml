@@ -3,8 +3,56 @@ image:
   repository: quay.io/keycloak/keycloak
   tag: ""
 
+startOptimized: false
+
+instances: 1
+
+# imagePullSecrets:
+#   - name: regcred
+
+# db:
+#   vendor: postgres
+#   usernameSecret:
+#     name: usernameSecret
+#     key: usernameSecretKey
+#   passwordSecret:
+#     name: passwordSecret
+#     key: passwordSecretKey
+#   host: host
+#   database: database
+#   port: 123
+#   schema: schema
+#   poolInitialSize: 1
+#   poolMinSize: 2
+#   poolMaxSize: 30
+
 ingress:
   enabled: false
+  className: traefik
+
+http:
+  httpEnabled: true
+  httpPort: 8080
+  httpsPort: 8443
+#   tlsSecret: cert-manager-tls
+
+hostname:
+#   hostname: ""
+#   admin: ""
+  strict: false
+  backchannelDynamic: false
+
+proxy:
+  headers: xforwarded
+
+update:
+  strategy: Auto
+
+additionalOptions:
+  - name: log-level
+    value: "info"
+  - name: log-console-output
+    value: "default"
 
 keycloak:
   admin:
@@ -22,15 +70,3 @@ probes:
 
   startup:
     enabled: true
-
-replicaCount: 1
-
-service:
-  port: 8080
-  type: ClusterIP
-
-serviceAccount:
-  annotations: {}
-  automount: true
-  create: true
-  name: ""

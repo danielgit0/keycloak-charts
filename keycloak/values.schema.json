@@ -143,7 +143,6 @@
             }
           }
         },
-
         "readiness": {
           "type": "object",
           "description": "Readiness probe configuration.",
@@ -195,7 +194,6 @@
             }
           }
         },
-
         "liveness": {
           "type": "object",
           "description": "Liveness probe configuration.",
@@ -249,59 +247,99 @@
         }
       }
     },
-    "replicaCount": {
+    "instances": {
       "default": 1,
       "description": "Number of replicas (pods) to run for the application",
       "type": "integer"
     },
-    "service": {
+    "http": {
+      "additionalProperties": false,
       "description": "Kubernetes service configuration for exposing the application",
       "properties": {
-        "port": {
-          "description": "Port number that the service will expose",
+        "httpEnabled": {
+          "description": "Enable/disable HTTP",
+          "type": "boolean"
+        },
+        "httpPort": {
+          "description": "Http port number that the service will expose",
           "type": "integer"
         },
-        "type": {
-          "default": "ClusterIP",
-          "description": "Service type - determines how the service is exposed (ClusterIP, NodePort, LoadBalancer, ExternalName)",
-          "enum": [
-            "ClusterIP",
-            "NodePort",
-            "LoadBalancer",
-            "ExternalName"
-          ],
-          "type": [
-            "string"
-          ]
-        }
-      },
-      "type": "object"
-    },
-    "serviceAccount": {
-      "additionalProperties": false,
-      "description": "Kubernetes service account configuration for the application",
-      "properties": {
-        "annotations": {
-          "additionalProperties": {
-            "type": "string"
-          },
-          "description": "Annotations to add to the service account",
-          "type": "object"
+        "httpsPort": {
+          "description": "HTTPS port number that the service will expose",
+          "type": "integer"
         },
-        "automount": {
-          "description": "Whether to automatically mount service account credentials into pods",
-          "type": "boolean"
-        },
-        "create": {
-          "description": "Whether to create a dedicated service account for the application",
-          "type": "boolean"
-        },
-        "name": {
-          "description": "Name of the service account to use (if not created, this must exist)",
+        "tlsSecret": {
+          "description": "Secret name with the TLS credentials",
           "type": "string"
         }
       },
       "type": "object"
+    },
+    "hostname": {
+      "type": "object",
+      "description": "Hostname settings for the Keycloak server and its administration console.",
+      "properties": {
+        "hostname": {
+          "type": "string",
+          "description": "The primary public-facing frontend URL for the Keycloak server (e.g., 'https://auth.example.com')."
+        },
+        "admin": {
+          "type": "string",
+          "description": "The dedicated hostname or URL for accessing the administration console privately or separately from user login pages."
+        },
+        "strict": {
+          "type": "boolean",
+          "description": "Disables dynamically resolving the hostname from incoming request headers when set to true. Requires matching header values.",
+          "default": false
+        },
+        "backchannelDynamic": {
+          "type": "boolean",
+          "description": "Enables dynamic resolving of internal backchannel URLs (including hostname, scheme, and port). Useful if applications access Keycloak via a private network.",
+          "default": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "proxy" : {
+      "additionalProperties": false,
+      "properties": {
+        "headers" : {
+          "type": "string"
+        }
+      }
+    },
+    "update" : {
+      "additionalProperties": false,
+      "properties": {
+        "strategy" : {
+          "type": "string",
+          "default": "Auto",
+          "enum": [
+            "RecreateOnImageChange",
+            "Auto",
+            "Explicit"
+          ]
+        }
+      }
+    },
+    "additionalOptions": {
+      "type": "array",
+      "description": "A list of key-value configuration options passed directly to the Keycloak server engine.",
+      "items": {
+        "type": "object",
+        "required": ["name", "value"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The Keycloak configuration property key (e.g., 'log-level')."
+          },
+          "value": {
+            "type": "string",
+            "description": "The value for the configuration property (must be a string)."
+          }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "type": "object",
